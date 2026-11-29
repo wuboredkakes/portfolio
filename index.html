@@ -1,32 +1,36 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keshav Jayadevan | Electrical Engineering & Software Portfolio</title>
-  <meta name="description" content="Personal engineering portfolio of Keshav Jayadevan — First-year Engineering student at Western University bridging hardware systems, robotics, and software." />
+  <title>Keshav Jayadevan — Engineering &amp; Software</title>
+  <meta name="description" content="Keshav Jayadevan — Electrical Engineering student at Western University building hardware systems, robotics, and software." />
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    // Configure Tailwind for class-based dark mode and custom font families
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
-            slate: {
-              950: '#090d16',
-            }
+            paper: '#FAFAFA',
+            surface: '#FFFFFF',
+            ink: '#111111',
+            secondary: '#6B6B6B',
+            muted: '#9A9A9A',
+            hairline: '#E6E6E6',
+          },
+          transitionTimingFunction: {
+            editorial: 'cubic-bezier(0.16, 1, 0.3, 1)',
           }
         }
       }
@@ -34,627 +38,1089 @@
   </script>
 
   <style>
-    /* Subtle engineering blueprint grid background */
-    .bg-grid-pattern {
-      background-size: 40px 40px;
-      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-    }
-    .dark .bg-grid-pattern {
-      background-image: linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+    /* Base editorial typography refinements */
+    body {
+      background-color: #FAFAFA;
+      color: #111111;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Scroll reveal animation classes */
-    .reveal {
+    /* Subtle hover zoom on featured visual mockups */
+    .showcase-card .mockup-stage {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .showcase-card:hover .mockup-stage {
+      transform: scale(1.028);
+    }
+
+    /* Subtle entrance animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .fade-up {
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+
+    /* Modal transitions */
+    .modal-backdrop {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .reveal.visible {
+    .modal-backdrop.open {
       opacity: 1;
-      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .modal-panel {
+      opacity: 0;
+      transform: translateY(12px) scale(0.985);
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
-    /* Toast notification animation */
-    #toast {
-      transition: opacity 0.3s ease, transform 0.3s ease;
+    /* Clean print styling for the Resume PDF modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #resume-printable, #resume-printable * {
+        visibility: visible;
+      }
+      #resume-printable {
+        position: fixed;
+        inset: 0;
+        background: #FFFFFF;
+        padding: 24px;
+        overflow: visible;
+        box-shadow: none;
+        border: none;
+      }
+      .no-print {
+        display: none !important;
+      }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-600 dark:selection:text-sky-300 transition-colors duration-300 overflow-x-hidden">
+<body class="bg-paper text-ink font-sans selection:bg-ink selection:text-white overflow-x-hidden">
 
-  <!-- Ambient Background Grid & Glow -->
-  <div class="fixed inset-0 -z-10 bg-grid-pattern pointer-events-none"></div>
-  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-sky-500/10 dark:bg-sky-500/15 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+  <!-- Main Editorial Container -->
+  <div class="max-w-[1060px] mx-auto px-5 sm:px-8 lg:px-10">
 
-  <!-- Navigation Bar -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-50/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <!-- Brand / Logo -->
-        <a href="#top" class="font-mono text-sm sm:text-base font-semibold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 group">
-          <span class="w-2.5 h-2.5 rounded-full bg-sky-500 group-hover:shadow-[0_0_10px_#0ea5e9] transition-shadow"></span>
-          <span>keshav<span class="text-sky-500">.me</span></span>
-        </a>
+    <!-- 1. HERO SECTION (Editorial Swiss Header) -->
+    <header class="pt-16 sm:pt-24 pb-10 fade-up">
+      <h1 class="text-[36px] sm:text-[48px] md:text-[56px] font-medium tracking-[-0.04em] leading-[1.06] text-ink">
+        Keshav Jayadevan
+      </h1>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-          <a href="#experience" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Experience</a>
-          <a href="#projects" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Projects</a>
-          <a href="#skills" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Skills</a>
-          <a href="#education" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Education</a>
-          <a href="#contact" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Contact</a>
+      <!-- Compact 4-item micro-descriptor strip -->
+      <div class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] sm:text-[13px] text-muted tracking-[-0.01em]">
+        <span>engineering student</span>
+        <span aria-hidden="true" class="text-[#D4D4D4]">·</span>
+        <span>hardware &amp; software</span>
+        <span aria-hidden="true" class="text-[#D4D4D4]">·</span>
+        <span>currently in london, on</span>
+        <span aria-hidden="true" class="text-[#D4D4D4]">·</span>
+        <span>studying at western</span>
+      </div>
+
+      <!-- Conversational lowercase bio -->
+      <p class="mt-7 max-w-[590px] text-[15px] sm:text-[16px] leading-[1.68] text-secondary font-normal">
+        i'm an electrical engineering student building hardware systems and software. i believe great engineering bridges physical mechanics with clean code. currently i'm in london, ontario studying engineering at western university.
+      </p>
+
+      <!-- Hairline divider + 3-column metadata status bar -->
+      <div class="mt-12 pt-5 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-4 items-start sm:items-center text-[13px]">
+        <!-- Left: Projects counter -->
+        <div class="flex items-baseline">
+          <a href="#work" class="text-ink font-medium tracking-[-0.01em] hover:opacity-70 transition-opacity">
+            projects<sup class="font-mono text-[10.5px] text-muted ml-1 font-normal">14</sup>
+          </a>
+        </div>
+
+        <!-- Center: Education & Previous -->
+        <div class="sm:text-center">
+          <div class="text-ink font-medium tracking-[-0.01em]">Studying at Western Engineering</div>
+          <div class="text-muted text-[12px] mt-0.5">Prev. bizZone Inc., UHS Robotics, Vigilante Type</div>
+        </div>
+
+        <!-- Right: Live London, ON Clock -->
+        <div class="sm:text-right flex items-center sm:justify-end gap-2 font-mono text-[12px] text-secondary">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span id="live-clock">London, ON --:-- --</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. FEATURED WORK GRID (2x2 Large Visual Showcase Cards) -->
+    <main id="work">
+      <section aria-label="Featured Work" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10 fade-up delay-1">
+
+        <!-- CARD 1: Algorithmic Trading System -->
+        <article
+          data-item="trading"
+          tabindex="0"
+          role="button"
+          aria-label="Open details for Algorithmic Trading System"
+          class="showcase-card group cursor-pointer focus:outline-none"
+        >
+          <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-hairline bg-gradient-to-br from-[#E4ECF5] via-[#DCE6F2] to-[#CFDCEB] p-5 sm:p-7 flex items-center justify-center">
+            <!-- Minimalist Floating Terminal / Chart Window -->
+            <div class="mockup-stage w-full h-full max-w-[420px] rounded-lg bg-[#0F1218] border border-white/10 shadow-[0_18px_40px_-14px_rgba(15,18,24,0.35)] flex flex-col overflow-hidden text-white">
+              <!-- Window Header -->
+              <div class="flex items-center justify-between px-3 py-2 border-b border-white/10 bg-[#151922]">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                  <span class="ml-2 font-mono text-[9px] text-white/60 tracking-wide">SPY · 5M · SMC_ENGINE.PY</span>
+                </div>
+                <div class="flex items-center gap-1.5 font-mono text-[8.5px] text-emerald-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  ALPACA API
+                </div>
+              </div>
+              <!-- Chart Canvas (Pure SVG) -->
+              <div class="relative flex-1 px-3 py-2.5 flex flex-col justify-between">
+                <svg viewBox="0 0 320 120" class="w-full h-full overflow-visible" aria-hidden="true">
+                  <!-- Subtle horizontal grid -->
+                  <line x1="0" y1="24" x2="320" y2="24" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2 3" />
+                  <line x1="0" y1="60" x2="320" y2="60" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2 3" />
+                  <line x1="0" y1="96" x2="320" y2="96" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2 3" />
+
+                  <!-- Bullish Order Block Zone -->
+                  <rect x="78" y="68" width="142" height="22" rx="2" fill="rgba(52, 211, 153, 0.14)" stroke="rgba(52, 211, 153, 0.45)" stroke-width="0.75" />
+                  <text x="84" y="81" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="6.5">BULLISH OB · DEMAND</text>
+
+                  <!-- Fair Value Gap Zone -->
+                  <rect x="206" y="34" width="96" height="16" rx="2" fill="rgba(96, 165, 250, 0.14)" stroke="rgba(96, 165, 250, 0.4)" stroke-width="0.75" />
+                  <text x="212" y="44" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="6.5">FVG TARGET</text>
+
+                  <!-- Candlesticks -->
+                  <g stroke-width="1.2">
+                    <!-- Bearish drop into OB -->
+                    <line x1="22" y1="26" x2="22" y2="54" stroke="#F87171" /><rect x="19" y="32" width="6" height="16" rx="1" fill="#F87171" />
+                    <line x1="40" y1="40" x2="40" y2="68" stroke="#F87171" /><rect x="37" y="45" width="6" height="18" rx="1" fill="#F87171" />
+                    <line x1="58" y1="54" x2="58" y2="78" stroke="#F87171" /><rect x="55" y="59" width="6" height="14" rx="1" fill="#F87171" />
+                    <line x1="76" y1="64" x2="76" y2="90" stroke="#F87171" /><rect x="73" y="69" width="6" height="16" rx="1" fill="#F87171" />
+                    <!-- Consolidation & reversal -->
+                    <line x1="96" y1="68" x2="96" y2="88" stroke="#34D399" /><rect x="93" y="73" width="6" height="10" rx="1" fill="#34D399" />
+                    <line x1="116" y1="64" x2="116" y2="82" stroke="#34D399" /><rect x="113" y="68" width="6" height="10" rx="1" fill="#34D399" />
+                    <line x1="136" y1="70" x2="136" y2="86" stroke="#F87171" /><rect x="133" y="74" width="6" height="8" rx="1" fill="#F87171" />
+                    <!-- Impulse up -->
+                    <line x1="156" y1="54" x2="156" y2="82" stroke="#34D399" /><rect x="153" y="58" width="6" height="18" rx="1" fill="#34D399" />
+                    <line x1="176" y1="42" x2="176" y2="66" stroke="#34D399" /><rect x="173" y="47" width="6" height="14" rx="1" fill="#34D399" />
+                    <line x1="196" y1="36" x2="196" y2="56" stroke="#34D399" /><rect x="193" y="40" width="6" height="12" rx="1" fill="#34D399" />
+                    <line x1="216" y1="26" x2="216" y2="48" stroke="#34D399" /><rect x="213" y="30" width="6" height="13" rx="1" fill="#34D399" />
+                    <line x1="236" y1="20" x2="236" y2="38" stroke="#34D399" /><rect x="233" y="24" width="6" height="10" rx="1" fill="#34D399" />
+                    <line x1="256" y1="16" x2="256" y2="32" stroke="#F87171" /><rect x="253" y="20" width="6" height="7" rx="1" fill="#F87171" />
+                    <line x1="276" y1="10" x2="276" y2="28" stroke="#34D399" /><rect x="273" y="14" width="6" height="10" rx="1" fill="#34D399" />
+                  </g>
+                </svg>
+                <!-- Bottom Status Strip -->
+                <div class="flex items-center justify-between pt-2 border-t border-white/10 font-mono text-[8.5px] text-white/60">
+                  <span>LIMIT LONG · RISK 1.0%</span>
+                  <span class="text-emerald-400">+2.4R EXEC</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 px-0.5 flex items-baseline justify-between">
+            <h2 class="text-[15px] font-medium text-ink tracking-[-0.015em] group-hover:opacity-70 transition-opacity">Algorithmic Trading System</h2>
+            <span class="font-mono text-[12px] text-muted">2026</span>
+          </div>
+        </article>
+
+        <!-- CARD 2: Skittle Color Sorter -->
+        <article
+          data-item="skittle"
+          tabindex="0"
+          role="button"
+          aria-label="Open details for Skittle Color Sorter"
+          class="showcase-card group cursor-pointer focus:outline-none"
+        >
+          <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-hairline bg-gradient-to-br from-[#F3ECE4] via-[#ECE2D6] to-[#E3D6C7] p-5 sm:p-7 flex items-center justify-center">
+            <!-- Hardware Schematic + Tkinter GUI Split Stage -->
+            <div class="mockup-stage w-full h-full max-w-[430px] grid grid-cols-12 gap-3 items-stretch">
+              <!-- Left: Technical Hardware Schematic Card -->
+              <div class="col-span-5 rounded-lg bg-white/95 border border-black/10 shadow-[0_14px_32px_-14px_rgba(0,0,0,0.18)] p-3 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[8px] uppercase tracking-wider text-muted">SCHEMATIC</span>
+                  <span class="font-mono text-[8px] text-ink font-medium">RPi 4</span>
+                </div>
+                <svg viewBox="0 0 120 110" class="w-full h-auto my-1" aria-hidden="true">
+                  <!-- Raspberry Pi Block -->
+                  <rect x="10" y="10" width="100" height="24" rx="4" fill="#FAFAFA" stroke="#111111" stroke-width="1" />
+                  <text x="60" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#111111">RASPBERRY PI</text>
+                  <!-- Connection lines -->
+                  <line x1="60" y1="34" x2="60" y2="48" stroke="#6B6B6B" stroke-width="1" stroke-dasharray="2 2" />
+                  <!-- TCS3200 Sensor -->
+                  <rect x="24" y="48" width="72" height="20" rx="3" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" />
+                  <text x="60" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#9A3412">TCS3200 RGB</text>
+                  <!-- 4 Servo Bus -->
+                  <line x1="60" y1="68" x2="60" y2="78" stroke="#6B6B6B" stroke-width="1" />
+                  <line x1="18" y1="78" x2="102" y2="78" stroke="#6B6B6B" stroke-width="1" />
+                  <line x1="18" y1="78" x2="18" y2="86" stroke="#6B6B6B" stroke-width="1" />
+                  <line x1="46" y1="78" x2="46" y2="86" stroke="#6B6B6B" stroke-width="1" />
+                  <line x1="74" y1="78" x2="74" y2="86" stroke="#6B6B6B" stroke-width="1" />
+                  <line x1="102" y1="78" x2="102" y2="86" stroke="#6B6B6B" stroke-width="1" />
+                  <!-- 4 Servos -->
+                  <rect x="7" y="86" width="22" height="16" rx="2.5" fill="#FEE2E2" stroke="#EF4444" stroke-width="0.9" />
+                  <text x="18" y="96.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" fill="#991B1B">S1</text>
+                  <rect x="35" y="86" width="22" height="16" rx="2.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9" />
+                  <text x="46" y="96.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" fill="#92400E">S2</text>
+                  <rect x="63" y="86" width="22" height="16" rx="2.5" fill="#DCFCE7" stroke="#22C55E" stroke-width="0.9" />
+                  <text x="74" y="96.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" fill="#166534">S3</text>
+                  <rect x="91" y="86" width="22" height="16" rx="2.5" fill="#F3E8FF" stroke="#A855F7" stroke-width="0.9" />
+                  <text x="102" y="96.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" fill="#6B21A8">S4</text>
+                </svg>
+                <div class="font-mono text-[7.5px] text-muted flex justify-between border-t border-hairline pt-1.5">
+                  <span>PWM 50Hz</span>
+                  <span>GPIO 17–27</span>
+                </div>
+              </div>
+
+              <!-- Right: Python Tkinter Telemetry Window -->
+              <div class="col-span-7 rounded-lg bg-white border border-black/10 shadow-[0_14px_32px_-14px_rgba(0,0,0,0.18)] flex flex-col overflow-hidden">
+                <div class="px-3 py-1.5 bg-[#F5F5F5] border-b border-hairline flex items-center justify-between">
+                  <span class="font-mono text-[8.5px] text-ink font-medium">sorter_gui.py</span>
+                  <span class="font-mono text-[8px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">SORTING</span>
+                </div>
+                <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+                  <!-- RGB Bars -->
+                  <div class="space-y-1.5">
+                    <div class="flex items-center gap-2 font-mono text-[8.5px]">
+                      <span class="w-4 text-muted">R</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-[#F0F0F0] overflow-hidden"><div class="h-full w-[86%] bg-red-500 rounded-full"></div></div>
+                      <span class="w-6 text-right text-ink">219</span>
+                    </div>
+                    <div class="flex items-center gap-2 font-mono text-[8.5px]">
+                      <span class="w-4 text-muted">G</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-[#F0F0F0] overflow-hidden"><div class="h-full w-[22%] bg-emerald-500 rounded-full"></div></div>
+                      <span class="w-6 text-right text-ink">56</span>
+                    </div>
+                    <div class="flex items-center gap-2 font-mono text-[8.5px]">
+                      <span class="w-4 text-muted">B</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-[#F0F0F0] overflow-hidden"><div class="h-full w-[18%] bg-blue-500 rounded-full"></div></div>
+                      <span class="w-6 text-right text-ink">44</span>
+                    </div>
+                  </div>
+                  <!-- Active Classification -->
+                  <div class="rounded-md bg-[#FAFAFA] border border-hairline px-2.5 py-1.5 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                      <span class="font-mono text-[9px] font-medium text-ink">CHUTE 01 · RED</span>
+                    </div>
+                    <span class="font-mono text-[8.5px] text-muted">45°</span>
+                  </div>
+                  <!-- Servo Indicators -->
+                  <div class="grid grid-cols-4 gap-1.5 pt-1 border-t border-hairline font-mono text-[8px] text-center">
+                    <div class="py-1 rounded bg-ink text-white">S1 45°</div>
+                    <div class="py-1 rounded bg-[#F5F5F5] text-muted">S2 0°</div>
+                    <div class="py-1 rounded bg-[#F5F5F5] text-muted">S3 0°</div>
+                    <div class="py-1 rounded bg-[#F5F5F5] text-muted">S4 0°</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 px-0.5 flex items-baseline justify-between">
+            <h2 class="text-[15px] font-medium text-ink tracking-[-0.015em] group-hover:opacity-70 transition-opacity">Skittle Color Sorter</h2>
+            <span class="font-mono text-[12px] text-muted">2026</span>
+          </div>
+        </article>
+
+        <!-- CARD 3: Senior Scam-Prevention App -->
+        <article
+          data-item="scam"
+          tabindex="0"
+          role="button"
+          aria-label="Open details for Senior Scam-Prevention App"
+          class="showcase-card group cursor-pointer focus:outline-none"
+        >
+          <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-hairline bg-gradient-to-br from-[#E6EFE9] via-[#DCE8E0] to-[#CFDCD3] p-5 sm:p-6 flex items-center justify-center">
+            <!-- Two Minimalist iPhone Frames -->
+            <div class="mockup-stage flex items-center justify-center gap-4 sm:gap-6 w-full h-full">
+              <!-- Phone 1: Voice-Assisted Navigation -->
+              <div class="w-[122px] sm:w-[140px] h-[205px] sm:h-[224px] -translate-y-1.5 rounded-[22px] bg-[#141414] p-[5px] shadow-[0_18px_36px_-14px_rgba(0,0,0,0.28)] flex flex-col">
+                <div class="flex-1 rounded-[17px] bg-white p-3 flex flex-col justify-between overflow-hidden">
+                  <div class="w-10 h-1.5 rounded-full bg-[#141414] mx-auto"></div>
+                  <div class="mt-2">
+                    <div class="font-mono text-[7.5px] uppercase tracking-wider text-emerald-700">VOICE ASSIST</div>
+                    <div class="text-[11px] font-semibold text-ink leading-tight mt-0.5">How can I help today?</div>
+                  </div>
+                  <!-- Large Accessible Mic Button -->
+                  <div class="my-1 mx-auto w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/25">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
+                    </svg>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="px-2 py-1 rounded-md bg-[#F4F6F5] text-[8.5px] font-medium text-ink text-center">Check a Message</div>
+                    <div class="px-2 py-1 rounded-md bg-[#F4F6F5] text-[8.5px] font-medium text-ink text-center">Call Family</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phone 2: Active Scam-Shield Alert -->
+              <div class="w-[122px] sm:w-[140px] h-[205px] sm:h-[224px] translate-y-2 rounded-[22px] bg-[#141414] p-[5px] shadow-[0_18px_36px_-14px_rgba(0,0,0,0.28)] flex flex-col">
+                <div class="flex-1 rounded-[17px] bg-[#FFFBF9] p-3 flex flex-col justify-between overflow-hidden">
+                  <div class="w-10 h-1.5 rounded-full bg-[#141414] mx-auto"></div>
+                  <div class="mt-2 rounded-lg bg-red-50 border border-red-200 p-2">
+                    <div class="flex items-center gap-1 text-red-700 font-mono text-[7.5px] font-semibold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                      SCAM SHIELD
+                    </div>
+                    <div class="text-[10.5px] font-semibold text-red-950 leading-tight mt-1">High-Risk Link Blocked</div>
+                    <div class="text-[8px] text-red-800/80 leading-snug mt-1">Impersonation pattern detected in SMS.</div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="w-full py-1.5 rounded-md bg-[#111111] text-white text-[8.5px] font-medium text-center">Delete &amp; Block</div>
+                    <div class="w-full py-1 rounded-md border border-hairline text-[8px] text-secondary text-center">Read Aloud</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 px-0.5 flex items-baseline justify-between">
+            <h2 class="text-[15px] font-medium text-ink tracking-[-0.015em] group-hover:opacity-70 transition-opacity">Senior Scam-Prevention App</h2>
+            <span class="font-mono text-[12px] text-muted">2025</span>
+          </div>
+        </article>
+
+        <!-- CARD 4: Vigilante Type Initiative -->
+        <article
+          data-item="vigilante"
+          tabindex="0"
+          role="button"
+          aria-label="Open details for Vigilante Type Initiative"
+          class="showcase-card group cursor-pointer focus:outline-none"
+        >
+          <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-hairline bg-gradient-to-br from-[#F0ECE4] via-[#E8E2D7] to-[#DFD8CA] p-5 sm:p-7 flex items-center justify-center">
+            <!-- Forced-Choice Card + IRT Alignment Curve -->
+            <div class="mockup-stage w-full h-full max-w-[430px] grid grid-cols-12 gap-3 items-stretch">
+              <!-- Left: Forced-Choice Editorial Card -->
+              <div class="col-span-6 rounded-lg bg-white border border-black/10 shadow-[0_14px_32px_-14px_rgba(0,0,0,0.16)] p-3.5 flex flex-col justify-between">
+                <div class="flex items-center justify-between font-mono text-[8px] text-muted">
+                  <span>VIGILANTE · IRT</span>
+                  <span>14 / 40</span>
+                </div>
+                <div class="my-1.5">
+                  <div class="text-[10.5px] font-medium text-ink leading-snug">When solving an open-ended problem, you prefer to:</div>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="px-2.5 py-2 rounded-md border border-ink bg-ink text-white text-[8.5px] leading-snug flex items-center justify-between">
+                    <span>Map the core system first</span>
+                    <span class="font-mono text-[8px] opacity-80">A</span>
+                  </div>
+                  <div class="px-2.5 py-2 rounded-md border border-hairline bg-[#FAFAFA] text-secondary text-[8.5px] leading-snug flex items-center justify-between">
+                    <span>Prototype &amp; test rapidly</span>
+                    <span class="font-mono text-[8px] text-muted">B</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: 95% IRT Alignment Curve -->
+              <div class="col-span-6 rounded-lg bg-white border border-black/10 shadow-[0_14px_32px_-14px_rgba(0,0,0,0.16)] p-3.5 flex flex-col justify-between">
+                <div>
+                  <div class="font-mono text-[8px] uppercase tracking-wider text-muted">MBTI ALIGNMENT</div>
+                  <div class="mt-0.5 flex items-baseline gap-1.5">
+                    <span class="text-[22px] font-semibold tracking-[-0.03em] text-ink leading-none">95%</span>
+                    <span class="font-mono text-[8px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">VALIDATED</span>
+                  </div>
+                </div>
+                <!-- Logistic IRT Curve SVG -->
+                <svg viewBox="0 0 160 76" class="w-full h-auto my-1" aria-hidden="true">
+                  <line x1="12" y1="64" x2="152" y2="64" stroke="#E6E6E6" stroke-width="1" />
+                  <line x1="12" y1="10" x2="12" y2="64" stroke="#E6E6E6" stroke-width="1" />
+                  <line x1="12" y1="37" x2="152" y2="37" stroke="#EFEFEF" stroke-dasharray="2 2" stroke-width="1" />
+                  <!-- Secondary trait curve -->
+                  <path d="M 14 60 C 52 59, 64 16, 148 14" fill="none" stroke="#D4D4D4" stroke-width="1.2" stroke-dasharray="3 2" />
+                  <!-- Primary IRT logistic curve -->
+                  <path d="M 14 62 C 60 61, 78 14, 150 12" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" />
+                  <!-- Inflection point dot -->
+                  <circle cx="84" cy="37" r="3" fill="#111111" />
+                  <text x="150" y="73" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#9A9A9A">θ (LATENT TRAIT)</text>
+                </svg>
+                <div class="font-mono text-[8px] text-muted border-t border-hairline pt-1.5 flex justify-between">
+                  <span>myBlueprint Pitch</span>
+                  <span class="text-ink">2PL Model</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 px-0.5 flex items-baseline justify-between">
+            <h2 class="text-[15px] font-medium text-ink tracking-[-0.015em] group-hover:opacity-70 transition-opacity">Vigilante Type Initiative</h2>
+            <span class="font-mono text-[12px] text-muted">2025</span>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- 3. PROJECT & EXPERIENCE INDEX LIST (Clean Editorial Table Rows) -->
+      <section aria-label="Experience and Project Archive" class="mt-20 sm:mt-24 fade-up delay-2">
+        <div class="flex items-baseline justify-between pb-3">
+          <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Index · Experience &amp; Builds</span>
+          <span class="font-mono text-[11px] text-muted">10 entries</span>
+        </div>
+
+        <div class="border-t border-hairline divide-y divide-hairline">
+          <!-- 1 -->
+          <div data-item="bizzone" tabindex="0" role="button" class="archive-row group grid grid-cols-[1fr_auto] md:grid-cols-[235px_96px_1fr_20px] items-baseline gap-x-4 gap-y-1 py-4 px-3 -mx-3 rounded-lg hover:bg-[#F1F1F1]/80 transition-colors duration-200 cursor-pointer focus:outline-none focus:bg-[#F1F1F1]">
+            <div class="text-[14.5px] font-medium text-ink tracking-[-0.01em]">bizZone Inc.</div>
+            <div class="font-mono text-[12px] text-muted md:order-none order-2">2025–2026</div>
+            <div class="text-[13.5px] text-secondary col-span-2 md:col-span-1 leading-relaxed">Computer Programmer Co-op rebuilding legacy web pages in HTML5, CSS3, JavaScript &amp; Bootstrap 5.</div>
+            <div class="hidden md:block text-right text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 font-mono text-[13px]" aria-hidden="true">↗</div>
+          </div>
+
+          <!-- 2 -->
+          <div data-item="rover" tabindex="0" role="button" class="archive-row group grid grid-cols-[1fr_auto] md:grid-cols-[235px_96px_1fr_20px] items-baseline gap-x-4 gap-y-1 py-4 px-3 -mx-3 rounded-lg hover:bg-[#F1F1F1]/80 transition-colors duration-200 cursor-pointer focus:outline-none focus:bg-[#F1F1F1]">
+            <div class="text-[14.5px] font-medium text-ink tracking-[-0.01em]">UofT SEEK Jr. Lunar Rover</div>
+            <div class="font-mono text-[12px] text-muted">2026</div>
+            <div class="text-[13.5px] text-secondary col-span-2 md:col-span-1 leading-relaxed">One-day robotics hackathon designing and building a lunar rover to navigate an obstacle course.</div>
+            <div class="hidden md:block text-right text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 font-mono text-[13px]" aria-hidden="true">↗</div>
+          </div>
+
+          <!-- 3 -->
+          <div data-item="bmw" tabindex="0" role="button" class="archive-row group grid grid-cols-[1fr_auto] md:grid-cols-[235px_96px_1fr_20px] items-baseline gap-x-4 gap-y-1 py-4 px-3 -mx-3 rounded-lg hover:bg-[#F1F1F1]/80 transition-colors duration-200 cursor-pointer focus:outline-none focus:bg-[#F1F1F1]">
+            <div class="text-[14.5px] font-medium text-ink tracking-[-0.01em]">2004 BMW 325ci Restoration</div>
+            <div class="font-mono text-[12px] text-muted">2026</div>
+            <div class="text-[13.5px] text-secondary col-span-2 md:col-span-1 leading-relaxed">Mechanical diagnostics and repairs: oil leaks, fuel &amp; nickel-copper brake lines, handbrake, and wheel speed sensors.</div>
+            <div class="hidden md:block text-right text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 font-mono text-[13px]" aria-hidden="true">↗</div>
+          </div>
+
+          <!-- 4 -->
+          <div data-item="gokart" tabindex="0" role="button" class="archive-row group grid grid-cols-[1fr_auto] md:grid-cols-[235px_96px_1fr_20px] items-baseline gap-x-4 gap-y-1 py-4 px-3 -mx-3 rounded-lg hover:bg-[#F1F1F1]/80 transition-colors duration-200 cursor-pointer focus:outline-none focus:bg-[#F1F1F1]">
+            <div class="text-[14.5px] font-medium text-ink tracking-[-0.01em]">Scrap-Built Go-Kart</div>
+            <div class="font-mono text-[12px] text-muted">2026</div>
+            <div class="text-[13.5px] text-secondary col-span-2 md:col-span-1 leading-relaxed">Independently engineered and welded a functional go-kart from scrap parts and a used utility engine.</div>
+            <div class="hidden md:block text-right text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 font-mono text-[13px]" aria-hidden="true">↗</div>
+          </div>
+
+          <!-- 5 -->
+          <div data-item="vex" tabindex="0" role="button" class="archive-row group grid grid-cols-[1fr_auto] md:grid-cols-[235px_96px_1fr_20px] items-baseline gap-x-4 gap-y-1 py-4 px-3 -mx-3 rounded-lg hover:bg-[#F1F1F1]/80 transition-colors duration-200 cursor-pointer focus:outline-none focus:bg-[#F1F1F1]">
+            <div class="text-[14.5px] font-medium text-ink tracking-[-0.01em]">UHS VEX Robotics</div>
+            <div class="font-mono text-[12px] text-muted">2022–2026</div>
+            <div class="text-[13.5px] text-secondary col-span-2 md:col-span-1 leading-relaxed">Mechanical Engineer &amp; Team Lead — CAD modeling, 3D printing, CNC fabrication, and sensor integration.</div>
+            <div class="hidden md:block text-right text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 font-mono text-[13px]" aria-hidden="true">↗</div>
+          </div>
+
+          <!-- 6 -->
+          <div data-item="lora" tabindex="0" role="button" class="archive-row group grid grid-cols-[1fr_auto] md:grid-cols-[235px_96px_1fr_20px] items-baseline gap-x-4 gap-y-1 py-4 px-3 -mx-3 rounded-lg hover:bg-[#F1F1F1]/80 transition-colors duration-200 cursor-pointer focus:outline-none focus:bg-[#F1F1F1]">
+            <div class="text-[14.5px] font-medium text-ink tracking-[-0.01em]">Meshtastic LoRa Node</div>
+            <div class="font-mono text-[12px] text-muted">2026</div>
+            <div class="text-[13.5px] text-secondary col-span-2 md:col-span-1 leading-relaxed">Configured an off-grid mesh communication node on a Heltec WiFi LoRa 32 V3 (ESP32-S3).</div>
+            <div class="hidden md:block text-right text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 font-mono text-[13px]" aria-hidden="true">↗</div>
+          </div>
+
+          <!-- 7 -->
+          <div data-item="robocup" tabindex="0" role="button" class="archive-row group grid grid-cols-[1fr_auto] md:grid-cols-[235px_96px_1fr_20px] items-baseline gap-x-4 gap-y-1 py-4 px-3 -mx-3 rounded-lg hover:bg-[#F1F1F1]/80 transition-colors duration-200 cursor-pointer focus:outline-none focus:bg-[#F1F1F1]">
+            <div class="text-[14.5px] font-medium text-ink tracking-[-0.01em]">RoboCup Canadian Open</div>
+            <div class="font-mono text-[12px] text-muted">2022</div>
+            <div class="text-[13.5px] text-secondary col-span-2 md:col-span-1 leading-relaxed">Lead programmer for an autonomous robot; 2nd place nationally.</div>
+            <div class="hidden md:block text-right text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 font-mono text-[13px]" aria-hidden="true">↗</div>
+          </div>
+
+          <!-- 8 -->
+          <div data-item="fusion" tabindex="0" role="button" class="archive-row group grid grid-cols-[1fr_auto] md:grid-cols-[235px_96px_1fr_20px] items-baseline gap-x-4 gap-y-1 py-4 px-3 -mx-3 rounded-lg hover:bg-[#F1F1F1]/80 transition-colors duration-200 cursor-pointer focus:outline-none focus:bg-[#F1F1F1]">
+            <div class="text-[14.5px] font-medium text-ink tracking-[-0.01em]">Fusion Jeunesse</div>
+            <div class="font-mono text-[12px] text-muted">2022</div>
+            <div class="text-[13.5px] text-secondary col-span-2 md:col-span-1 leading-relaxed">Lead programmer &amp; art designer; awarded Best Video Game across Canada.</div>
+            <div class="hidden md:block text-right text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 font-mono text-[13px]" aria-hidden="true">↗</div>
+          </div>
+
+          <!-- 9 -->
+          <div data-item="yres" tabindex="0" role="button" class="archive-row group grid grid-cols-[1fr_auto] md:grid-cols-[235px_96px_1fr_20px] items-baseline gap-x-4 gap-y-1 py-4 px-3 -mx-3 rounded-lg hover:bg-[#F1F1F1]/80 transition-colors duration-200 cursor-pointer focus:outline-none focus:bg-[#F1F1F1]">
+            <div class="text-[14.5px] font-medium text-ink tracking-[-0.01em]">YRES STEAM Instructor</div>
+            <div class="font-mono text-[12px] text-muted">2024</div>
+            <div class="text-[13.5px] text-secondary col-span-2 md:col-span-1 leading-relaxed">Guided youth campers through hands-on STEAM projects and led daily team sports.</div>
+            <div class="hidden md:block text-right text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 font-mono text-[13px]" aria-hidden="true">↗</div>
+          </div>
+
+          <!-- 10 -->
+          <div data-item="tutor" tabindex="0" role="button" class="archive-row group grid grid-cols-[1fr_auto] md:grid-cols-[235px_96px_1fr_20px] items-baseline gap-x-4 gap-y-1 py-4 px-3 -mx-3 rounded-lg hover:bg-[#F1F1F1]/80 transition-colors duration-200 cursor-pointer focus:outline-none focus:bg-[#F1F1F1]">
+            <div class="text-[14.5px] font-medium text-ink tracking-[-0.01em]">UHS Math Peer Tutor</div>
+            <div class="font-mono text-[12px] text-muted">2022–2026</div>
+            <div class="text-[13.5px] text-secondary col-span-2 md:col-span-1 leading-relaxed">Mentored Grade 9 &amp; 10 students in mathematics with customized practice exams.</div>
+            <div class="hidden md:block text-right text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 font-mono text-[13px]" aria-hidden="true">↗</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. FOOTER & CONTACT SECTION (winston.studio exact closing style) -->
+    <footer class="mt-24 sm:mt-32 pt-14 pb-16 border-t border-hairline fade-up delay-3">
+      <div class="max-w-xl">
+        <p class="text-[20px] sm:text-[24px] font-medium tracking-[-0.025em] leading-[1.35] text-ink">
+          I'm open to new projects and opportunities.
+        </p>
+        <p class="text-[20px] sm:text-[24px] font-medium tracking-[-0.025em] leading-[1.35] text-muted mt-0.5">
+          Want to work together? Send me an email.
+        </p>
+
+        <!-- Click-to-copy email display -->
+        <div class="mt-7 flex items-center gap-3">
+          <button
+            id="copy-email-btn"
+            type="button"
+            class="group inline-flex items-center gap-2 font-mono text-[13.5px] sm:text-[14px] text-ink border-b border-[#D0D0D0] hover:border-ink pb-0.5 transition-colors cursor-pointer"
+            title="Click to copy email address"
+          >
+            <span>keshav.jayadevan1 [at] gmail.com</span>
+            <svg class="w-3.5 h-3.5 text-muted group-hover:text-ink transition-colors" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+            </svg>
+          </button>
+          <span
+            id="copied-badge"
+            role="status"
+            aria-live="polite"
+            class="font-mono text-[11px] px-2 py-0.5 rounded bg-ink text-white opacity-0 -translate-x-1 transition-all duration-200 pointer-events-none"
+          >
+            copied
+          </span>
+        </div>
+      </div>
+
+      <!-- Minimalist Bottom Bar -->
+      <div class="mt-14 pt-6 border-t border-hairline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <!-- Typographic Link Pills -->
+        <nav aria-label="Footer Links" class="flex flex-wrap items-center gap-2">
+          <a
+            href="mailto:keshav.jayadevan1@gmail.com"
+            class="font-mono text-[12px] px-3 py-1.5 rounded-full border border-hairline bg-surface text-ink hover:border-ink transition-colors"
+          >
+            say hi
+          </a>
+          <a
+            href="https://github.com/sherlockquartz"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-[12px] px-3 py-1.5 rounded-full border border-hairline bg-surface text-ink hover:border-ink transition-colors"
+          >
+            GHUB
+          </a>
+          <a
+            href="https://linkedin.com/in/keshav-jayadevan-b5727a232"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-[12px] px-3 py-1.5 rounded-full border border-hairline bg-surface text-ink hover:border-ink transition-colors"
+          >
+            LNKD
+          </a>
+          <button
+            id="open-resume-btn"
+            type="button"
+            class="font-mono text-[12px] px-3 py-1.5 rounded-full border border-hairline bg-surface text-ink hover:border-ink transition-colors cursor-pointer"
+          >
+            resumePDF
+          </button>
         </nav>
 
-        <!-- Right Controls: Theme Toggle & Mobile Menu Button -->
-        <div class="flex items-center gap-2">
-          <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
-            <!-- Sun Icon (shown in dark mode) -->
-            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
-            </svg>
-            <!-- Moon Icon (shown in light mode) -->
-            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </button>
-
-          <!-- Mobile Hamburger Button -->
-          <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
-            <svg id="menu-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-            <svg id="menu-close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
-          </button>
+        <!-- Copyright -->
+        <div class="font-mono text-[12px] text-muted">
+          © 2026 Keshav Jayadevan
         </div>
       </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-md">
-      <div class="px-4 py-3 space-y-1 flex flex-col text-sm font-medium">
-        <a href="#experience" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200">Experience</a>
-        <a href="#projects" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200">Projects</a>
-        <a href="#skills" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200">Skills</a>
-        <a href="#education" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200">Education</a>
-        <a href="#contact" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200">Contact</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-
-    <!-- 1. HERO SECTION -->
-    <section class="pt-20 pb-20 sm:pt-28 sm:pb-24">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 font-mono text-xs sm:text-sm mb-6">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
-          </span>
-          Western Engineering · Class of 2030
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-          Keshav Jayadevan
-        </h1>
-
-        <p class="mt-4 text-lg sm:text-xl font-medium text-sky-600 dark:text-sky-400">
-          Electrical Engineering Student at Western University | Hardware, Robotics &amp; Software Builder
-        </p>
-
-        <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
-          First-year Engineering student at Western University (targeting Electrical Engineering, Class of 2030) bridging hardware systems, robotics, and full-stack software.
-        </p>
-
-        <!-- Primary CTAs & Social Icon Links -->
-        <div class="mt-8 flex flex-wrap items-center gap-4">
-          <a href="#projects" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 transition-all hover:-translate-y-0.5">
-            View Projects
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </a>
-
-          <a href="#contact" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-sky-500 dark:hover:border-sky-500 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-all hover:-translate-y-0.5">
-            Contact Me
-          </a>
-
-          <div class="flex items-center gap-2 ml-0 sm:ml-2">
-            <!-- GitHub -->
-            <a href="https://github.com/sherlockquartz" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:border-sky-500/50 transition-all">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-              </svg>
-            </a>
-            <!-- LinkedIn -->
-            <a href="https://linkedin.com/in/keshav-jayadevan-b5727a232" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:border-sky-500/50 transition-all">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
-              </svg>
-            </a>
-            <!-- Email -->
-            <a href="mailto:keshav.jayadevan1@gmail.com" aria-label="Email Keshav" class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:border-sky-500/50 transition-all">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. EXPERIENCE SECTION -->
-    <section id="experience" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
-      <div class="flex items-center gap-3 mb-10">
-        <span class="font-mono text-sky-500 text-sm font-semibold">01.</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Experience</h2>
-      </div>
-
-      <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 space-y-10">
-        <!-- Role 1 -->
-        <div class="relative pl-8">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 transition-colors">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">
-                Computer Programmer Co-op <span class="text-sky-500">@ bizZone Inc.</span>
-              </h3>
-              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Sept 2025 – Jan 2026</span>
-            </div>
-            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">Markham, ON</p>
-            <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-sky-500">
-              <li>Migrated and rebuilt legacy web pages into modern, responsive layouts using HTML5 and Bootstrap 5.</li>
-              <li>Debugged persistent UI/UX issues, CSS specificity conflicts, and responsive grid alignment with Chrome DevTools.</li>
-              <li>Integrated dynamic content scripts including Mailchimp archives into the website structure.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Role 2 -->
-        <div class="relative pl-8">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 ring-4 ring-slate-50 dark:ring-slate-950"></span>
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 transition-colors">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">
-                Mechanical Engineer <span class="text-sky-500">@ UHS Robotics</span>
-              </h3>
-              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Sept 2022 – June 2026</span>
-            </div>
-            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">Markham, ON</p>
-            <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-sky-500">
-              <li>Designed, modelled, and analyzed robotic mechanisms using CAD for the VEX Robotics Skills Challenge.</li>
-              <li>Fabricated and assembled robotic systems using 3D printing and traditional manufacturing; integrated actuators, sensors, and control boards.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Role 3 -->
-        <div class="relative pl-8">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 ring-4 ring-slate-50 dark:ring-slate-950"></span>
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 transition-colors">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">
-                Teacher <span class="text-sky-500">@ YRES</span>
-              </h3>
-              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Aug 2024 – Sept 2024</span>
-            </div>
-            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">Markham, ON</p>
-            <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-sky-500">
-              <li>Guided campers through hands-on STEAM projects and provided 1-on-1 mentorship.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Role 4 -->
-        <div class="relative pl-8">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 ring-4 ring-slate-50 dark:ring-slate-950"></span>
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 transition-colors">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">
-                Peer Tutor <span class="text-sky-500">@ Unionville High School</span>
-              </h3>
-              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Nov 2022 – June 2026</span>
-            </div>
-            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">Markham, ON</p>
-            <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-sky-500">
-              <li>Instructed Grade 9 and 10 students in mathematics and created tailored review materials.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. FEATURED PROJECTS SECTION -->
-    <section id="projects" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
-        <div class="flex items-center gap-3">
-          <span class="font-mono text-sky-500 text-sm font-semibold">02.</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Featured Projects</h2>
-        </div>
-
-        <!-- Interactive Filter Tabs -->
-        <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-800 self-start sm:self-auto" role="tablist">
-          <button data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white dark:bg-sky-500 text-slate-900 dark:text-white shadow-sm transition-all">
-            All
-          </button>
-          <button data-filter="software" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
-            Software
-          </button>
-          <button data-filter="hardware" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
-            Hardware/Robotics
-          </button>
-        </div>
-      </div>
-
-      <!-- Projects Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
-        <!-- Project 1 -->
-        <article data-category="software" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 hover:-translate-y-1 transition-all duration-300">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">Software</span>
-              <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6"></path>
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Algorithmic Trading System</h3>
-            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Automated trading bots utilizing the Alpaca financial API and Smart Money Concepts for quantitative finance applications.
-            </p>
-          </div>
-          <div class="mt-6 flex flex-wrap gap-2">
-            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Python</span>
-            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Alpaca API</span>
-            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Quantitative Finance</span>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article data-category="hardware" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 hover:-translate-y-1 transition-all duration-300">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">Hardware/Robotics</span>
-              <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Lunar Rover – UofT SEEK Jr. Hackathon</h3>
-            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Designed and built a lunar rover from scratch under a one-day time crunch to navigate an obstacle course and complete mission tasks.
-            </p>
-          </div>
-          <div class="mt-6 flex flex-wrap gap-2">
-            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Robotics</span>
-            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Rapid Prototyping</span>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article data-category="hardware" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 hover:-translate-y-1 transition-all duration-300">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">Hardware/Robotics</span>
-              <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Custom Go-Kart &amp; BMW 325ci Restoration</h3>
-            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Independently designed and constructed a go-kart from scrap parts and executed mechanical repairs on a 2004 BMW 325ci.
-            </p>
-          </div>
-          <div class="mt-6 flex flex-wrap gap-2">
-            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Mechanical Design</span>
-            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Diagnostics</span>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article data-category="software" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 hover:-translate-y-1 transition-all duration-300">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">Software</span>
-              <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Scam Prevention Application</h3>
-            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Built a technical application and led scam prevention advocacy for seniors in retirement homes.
-            </p>
-          </div>
-          <div class="mt-6 flex flex-wrap gap-2">
-            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Software Dev</span>
-            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Community Outreach</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 4. TECHNICAL SKILLS SECTION -->
-    <section id="skills" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
-      <div class="flex items-center gap-3 mb-10">
-        <span class="font-mono text-sky-500 text-sm font-semibold">03.</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Technical Skills</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Hardware & Systems -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-            Hardware &amp; Systems
-          </h3>
-          <div class="flex flex-wrap gap-2.5">
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Robotics Integration</span>
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Arduino IDE</span>
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Soldering</span>
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">3D Printing</span>
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">CAD</span>
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Automotive Troubleshooting</span>
-          </div>
-        </div>
-
-        <!-- Software & Tools -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-            Software &amp; Tools
-          </h3>
-          <div class="flex flex-wrap gap-2.5">
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">C++</span>
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Python</span>
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Java</span>
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">HTML5</span>
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Bootstrap 5</span>
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">VS Code</span>
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">GitHub Copilot</span>
-            <span class="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Alpaca Financial API</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. EDUCATION & AWARDS SECTION -->
-    <section id="education" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
-      <div class="flex items-center gap-3 mb-10">
-        <span class="font-mono text-sky-500 text-sm font-semibold">04.</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Education &amp; Awards</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Education Card -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-6">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-sky-500 font-semibold">Education</h3>
-          <div>
-            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-              <h4 class="text-base font-bold text-slate-900 dark:text-white">Western University</h4>
-              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Sept 2026 – April 2030</span>
-            </div>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">B.E.Sc. Engineering (Targeting Electrical)</p>
-          </div>
-          <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
-            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-              <h4 class="text-base font-bold text-slate-900 dark:text-white">Unionville High School</h4>
-              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">2022 – 2026</span>
-            </div>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Specialist High Skills Major (SHSM – ICT)</p>
-          </div>
-        </div>
-
-        <!-- Awards Card -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-6">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-sky-500 font-semibold">Awards &amp; Recognition</h3>
-          <div class="flex items-start gap-3">
-            <span class="mt-1 text-sky-500">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
-              </svg>
-            </span>
-            <div>
-              <h4 class="text-base font-bold text-slate-900 dark:text-white">RoboCup Canadian Open – 2nd Place</h4>
-              <p class="font-mono text-xs text-slate-500 dark:text-slate-400 mt-0.5">2022</p>
-            </div>
-          </div>
-          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-start gap-3">
-            <span class="mt-1 text-sky-500">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
-              </svg>
-            </span>
-            <div>
-              <h4 class="text-base font-bold text-slate-900 dark:text-white">Fusion Jeunesse – Best Video Game</h4>
-              <p class="font-mono text-xs text-slate-500 dark:text-slate-400 mt-0.5">2022</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. CONTACT SECTION -->
-    <section id="contact" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
-      <div class="p-8 sm:p-10 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-center max-w-3xl mx-auto">
-        <span class="font-mono text-sky-500 text-sm font-semibold">05. Get In Touch</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Let’s Build Something Together</h2>
-        <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-          Always open to discussing engineering internships, hackathon collaborations, robotics, or software projects.
-        </p>
-
-        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <a href="mailto:keshav.jayadevan1@gmail.com" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-semibold text-sm shadow-lg shadow-sky-500/20 transition-all">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-            </svg>
-            keshav.jayadevan1@gmail.com
-          </a>
-
-          <button id="copy-email-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm border border-slate-200 dark:border-slate-700 transition-all">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-            </svg>
-            Copy Email
-          </button>
-        </div>
-
-        <div class="mt-6 flex items-center justify-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
-          <a href="https://github.com/sherlockquartz" target="_blank" rel="noopener noreferrer" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">GitHub ↗</a>
-          <a href="https://linkedin.com/in/keshav-jayadevan-b5727a232" target="_blank" rel="noopener noreferrer" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">LinkedIn ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="mt-12 border-t border-slate-200/80 dark:border-slate-800/80 py-8 text-center">
-    <p class="font-mono text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-      © 2026 Keshav Jayadevan · keshavjayadevan.me
-    </p>
-  </footer>
-
-  <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-500 text-white font-mono text-xs sm:text-sm font-medium shadow-xl opacity-0 translate-y-3 pointer-events-none flex items-center gap-2">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-    </svg>
-    Copied!
+    </footer>
   </div>
 
-  <!-- Interactive JavaScript -->
+  <!-- 5. INTERACTIVE PROJECT / EXPERIENCE DETAIL MODAL -->
+  <div
+    id="detail-modal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/25 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="modal-panel w-full max-w-[560px] max-h-[88vh] overflow-y-auto rounded-2xl bg-surface border border-hairline shadow-[0_24px_60px_-15px_rgba(0,0,0,0.2)] p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+            <span id="modal-category">Category</span>
+            <span aria-hidden="true">·</span>
+            <span id="modal-year">2026</span>
+          </div>
+          <h3 id="modal-title" class="mt-2 text-[22px] sm:text-[24px] font-medium tracking-[-0.03em] text-ink leading-tight">
+            Project Title
+          </h3>
+        </div>
+        <button
+          id="close-detail-modal"
+          type="button"
+          aria-label="Close modal"
+          class="p-2 -mr-2 -mt-2 rounded-full text-muted hover:text-ink hover:bg-[#F2F2F2] transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="modal-summary" class="mt-4 text-[14.5px] leading-[1.68] text-secondary"></p>
+
+      <div class="mt-6 pt-5 border-t border-hairline">
+        <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted mb-3">Engineering Highlights</div>
+        <ul id="modal-highlights" class="space-y-2 text-[13.5px] leading-[1.6] text-ink list-disc list-outside pl-4 marker:text-muted"></ul>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-hairline">
+        <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted mb-3">Stack &amp; Hardware</div>
+        <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. FORMATTED RESUME SUMMARY MODAL (resumePDF) -->
+  <div
+    id="resume-modal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/25 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resume-modal-title"
+  >
+    <div id="resume-printable" class="modal-panel w-full max-w-[680px] max-h-[90vh] overflow-y-auto rounded-2xl bg-surface border border-hairline shadow-[0_24px_60px_-15px_rgba(0,0,0,0.2)] p-6 sm:p-9">
+      <!-- Top Controls -->
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-hairline">
+        <div>
+          <h3 id="resume-modal-title" class="text-[22px] font-semibold tracking-[-0.03em] text-ink">Keshav Jayadevan</h3>
+          <p class="text-[13px] text-secondary mt-0.5">B.E.Sc. Engineering (Electrical Track) · Western University · Class of 2030</p>
+          <p class="font-mono text-[11.5px] text-muted mt-1">London, ON · keshav.jayadevan1@gmail.com · keshavjayadevan.me</p>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <button
+            id="print-resume-btn"
+            type="button"
+            class="font-mono text-[11.5px] px-3 py-1.5 rounded-full bg-ink text-white hover:opacity-85 transition-opacity cursor-pointer"
+          >
+            Print / Save PDF
+          </button>
+          <button
+            id="close-resume-modal"
+            type="button"
+            aria-label="Close resume"
+            class="p-2 rounded-full text-muted hover:text-ink hover:bg-[#F2F2F2] transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Resume Body -->
+      <div class="mt-5 space-y-5 text-[13px] leading-[1.6] text-secondary">
+        <!-- Education -->
+        <div>
+          <div class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted mb-2">Education</div>
+          <div class="flex justify-between items-baseline">
+            <span class="font-medium text-ink">Western University — B.E.Sc. Engineering (Targeting Electrical)</span>
+            <span class="font-mono text-[11.5px] text-muted">2026 – 2030</span>
+          </div>
+          <div class="flex justify-between items-baseline mt-1">
+            <span class="font-medium text-ink">Unionville High School — SHSM (ICT)</span>
+            <span class="font-mono text-[11.5px] text-muted">2022 – 2026</span>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="pt-4 border-t border-hairline">
+          <div class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted mb-2">Experience</div>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between items-baseline">
+                <span class="font-medium text-ink">Computer Programmer Co-op · bizZone Inc.</span>
+                <span class="font-mono text-[11.5px] text-muted">2025 – 2026</span>
+              </div>
+              <p class="mt-0.5">Rebuilt legacy web pages into responsive HTML5/Bootstrap 5 layouts; resolved CSS specificity and grid bugs with Chrome DevTools; integrated Mailchimp archive scripts.</p>
+            </div>
+            <div>
+              <div class="flex justify-between items-baseline">
+                <span class="font-medium text-ink">Co-Founder · Vigilante Type Initiative</span>
+                <span class="font-mono text-[11.5px] text-muted">2025</span>
+              </div>
+              <p class="mt-0.5">Designed a forced-choice Item Response Theory (IRT) personality assessment achieving 95% alignment with official MBTI; pitched directly to myBlueprint leadership.</p>
+            </div>
+            <div>
+              <div class="flex justify-between items-baseline">
+                <span class="font-medium text-ink">Mechanical Engineer &amp; Team Lead · UHS VEX Robotics</span>
+                <span class="font-mono text-[11.5px] text-muted">2022 – 2026</span>
+              </div>
+              <p class="mt-0.5">Led CAD modeling, 3D printing, CNC fabrication, actuator/sensor integration, and weekly hardware-software integration freezes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Projects -->
+        <div class="pt-4 border-t border-hairline">
+          <div class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted mb-2">Selected Projects</div>
+          <ul class="space-y-1.5 list-disc list-outside pl-4 marker:text-muted">
+            <li><span class="font-medium text-ink">Algorithmic Trading System:</span> Automated Python trading engine using Alpaca API &amp; Smart Money Concepts with strict risk controls.</li>
+            <li><span class="font-medium text-ink">Skittle Color Sorter:</span> Raspberry Pi, TCS3200 RGB color sensor, 4 PWM servos, and modular Python Tkinter telemetry GUI.</li>
+            <li><span class="font-medium text-ink">Senior Scam-Prevention App:</span> Voice-assisted navigation &amp; scam-shield app field-tested with seniors in retirement homes.</li>
+            <li><span class="font-medium text-ink">Hardware Builds:</span> UofT SEEK Jr. Lunar Rover, Meshtastic ESP32-S3 LoRa Node, Scrap-Built Go-Kart, and 2004 BMW 325ci mechanical restoration.</li>
+          </ul>
+        </div>
+
+        <!-- Technical Skills & Awards -->
+        <div class="pt-4 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <div class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted mb-1.5">Technical Skills</div>
+            <p><span class="text-ink font-medium">Software:</span> Python, C++, Java, HTML5, CSS3, JS, Bootstrap 5, Alpaca API, Git</p>
+            <p class="mt-1"><span class="text-ink font-medium">Hardware:</span> Raspberry Pi, Arduino, ESP32/LoRa, CAD, 3D Printing, CNC, Soldering, Welding, Automotive Diagnostics</p>
+          </div>
+          <div>
+            <div class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted mb-1.5">Awards</div>
+            <p><span class="text-ink font-medium">RoboCup Canadian Open</span> — 2nd Place Nationally (2022)</p>
+            <p class="mt-1"><span class="text-ink font-medium">Fusion Jeunesse</span> — Best Video Game in Canada (2022)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
   <script>
     (function () {
-      // 1. Dark / Light Mode Toggle with localStorage persistence
-      const htmlEl = document.documentElement;
-      const themeToggleBtn = document.getElementById('theme-toggle');
-
-      try {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'light') {
-          htmlEl.classList.remove('dark');
-        } else {
-          htmlEl.classList.add('dark');
-        }
-      } catch (e) {
-        // Fallback if localStorage is restricted
-      }
-
-      themeToggleBtn.addEventListener('click', () => {
-        const isDark = htmlEl.classList.toggle('dark');
+      // -----------------------------------------------------------------------
+      // 1. Live Local Clock for London, ON (America/Toronto timezone, 12-hour)
+      // -----------------------------------------------------------------------
+      const clockEl = document.getElementById('live-clock');
+      function updateClock() {
         try {
-          localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        } catch (e) {}
-      });
-
-      // 2. Mobile Navigation Menu Toggle
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const openIcon = document.getElementById('menu-open-icon');
-      const closeIcon = document.getElementById('menu-close-icon');
-      const mobileLinks = document.querySelectorAll('.mobile-link');
-
-      function toggleMobileMenu(forceClose = false) {
-        const isHidden = forceClose ? true : mobileMenu.classList.contains('hidden');
-        if (forceClose) {
-          mobileMenu.classList.add('hidden');
-          openIcon.classList.remove('hidden');
-          closeIcon.classList.add('hidden');
-        } else {
-          mobileMenu.classList.toggle('hidden');
-          openIcon.classList.toggle('hidden');
-          closeIcon.classList.toggle('hidden');
+          const now = new Date();
+          const timeStr = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/Toronto',
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true,
+          }).format(now).replace(/\./g, '').toUpperCase();
+          clockEl.textContent = 'London, ON ' + timeStr;
+        } catch (err) {
+          clockEl.textContent = 'London, ON';
         }
       }
+      updateClock();
+      setInterval(updateClock, 15000);
 
-      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
-      mobileLinks.forEach((link) => {
-        link.addEventListener('click', () => toggleMobileMenu(true));
-      });
+      // -----------------------------------------------------------------------
+      // 2. Project & Experience Data Store for Detail Modal
+      // -----------------------------------------------------------------------
+      const ITEMS = {
+        trading: {
+          title: 'Algorithmic Trading System',
+          year: '2026',
+          category: 'Software · Quantitative Finance',
+          summary:
+            'Built an automated Python trading engine integrating the Alpaca financial API with Smart Money Concepts (order blocks, liquidity sweeps, and fair value gaps) for systematic market execution.',
+          highlights: [
+            'Separated market data ingestion, signal generation, and order execution into modular Python components for safe testing.',
+            'Enforced strict position-sizing limits, automated stop-loss placement, and limit-order execution to manage risk.',
+            'Structured real-time logging to audit strategy decisions and evaluate performance across market sessions.',
+          ],
+          tags: ['Python', 'Alpaca API', 'Smart Money Concepts', 'Quantitative Finance', 'REST / WebSockets'],
+        },
+        skittle: {
+          title: 'Skittle Color Sorter',
+          year: '2026',
+          category: 'Hardware & Embedded Software',
+          summary:
+            'Engineered an end-to-end automated sorting machine combining a Raspberry Pi, TCS3200 RGB color sensor, four PWM servo actuators, and a custom Python Tkinter GUI for live calibration and control.',
+          highlights: [
+            'Designed a modular architecture decoupling RGB sensor calibration, color classification, servo kinematics, and GUI state.',
+            'Built a live Tkinter telemetry dashboard showing real-time R/G/B readings, chute routing, and servo angles.',
+            'Tuned physical feed geometry and timing delays to handle real-world lighting shifts and mechanical tolerances.',
+          ],
+          tags: ['Raspberry Pi', 'Python', 'Tkinter', 'TCS3200 RGB Sensor', 'PWM Servos', 'GPIO'],
+        },
+        scam: {
+          title: 'Senior Scam-Prevention App',
+          year: '2025',
+          category: 'Software · Accessibility & Outreach',
+          summary:
+            'Co-developed a voice-assisted navigation and scam-blocking application tailored for older adults, iterating directly through hands-on usability sessions in local retirement homes.',
+          highlights: [
+            'Replaced cluttered nested menus with high-contrast layouts and direct voice-guided navigation flows.',
+            'Implemented scam-shield warnings designed to flag suspicious links and common impersonation patterns.',
+            'Led in-person retirement home outreach to gather direct senior feedback and align features with real-world needs.',
+          ],
+          tags: ['Software Development', 'Voice UI', 'Accessibility', 'User Testing', 'Community Outreach'],
+        },
+        vigilante: {
+          title: 'Vigilante Type Initiative',
+          year: '2025',
+          category: 'Co-Founder · Psychometrics & Product',
+          summary:
+            'Co-founded an independent psychometric assessment initiative to build a more accurate, accessible personality testing framework for students and career planning.',
+          highlights: [
+            'Designed a forced-choice assessment powered by Item Response Theory (IRT), achieving 95% alignment with the official MBTI test.',
+            'Pitched the methodology, validation metrics, and integration roadmap directly to myBlueprint leadership and CEO.',
+            'Led product scoping and data-driven iteration sessions to refine item discrimination and scoring accuracy.',
+          ],
+          tags: ['Item Response Theory (IRT)', 'Psychometrics', 'Data Analysis', 'Product Strategy', 'Executive Pitch'],
+        },
+        bizzone: {
+          title: 'bizZone Inc.',
+          year: '2025–2026',
+          category: 'Computer Programmer Co-op · Markham, ON',
+          summary:
+            'Worked as a Computer Programmer Co-op modernizing production web properties and resolving front-end layout and integration issues.',
+          highlights: [
+            'Migrated and rebuilt legacy web pages into modern, responsive layouts using HTML5, CSS3, JavaScript, and Bootstrap 5.',
+            'Debugged persistent UI/UX issues, CSS specificity conflicts, and responsive grid alignment using Chrome DevTools.',
+            'Integrated dynamic third-party content scripts, including Mailchimp archives, cleanly into existing site templates.',
+          ],
+          tags: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap 5', 'Chrome DevTools', 'Mailchimp'],
+        },
+        rover: {
+          title: 'UofT SEEK Jr. Lunar Rover',
+          year: '2026',
+          category: 'Robotics Hackathon · University of Toronto',
+          summary:
+            'Competed in UofT’s Space Exploration Engineering Kompetition (SEEK Jr.), designing and building a lunar rover from scratch in a single day to navigate an obstacle course and complete mission tasks.',
+          highlights: [
+            'Scoped mechanical chassis, wiring, and control subsystems under a strict one-day build-and-test deadline.',
+            'Debugged traction, drivetrain, and control issues on the fly between obstacle course trial runs.',
+            'Balanced rapid prototyping trade-offs across the team to deliver a reliable physical system under pressure.',
+          ],
+          tags: ['Robotics', 'Rapid Prototyping', 'Wiring & Controls', 'Mechanical Assembly'],
+        },
+        bmw: {
+          title: '2004 BMW 325ci Restoration',
+          year: '2026',
+          category: 'Automotive Engineering · Hands-On Diagnostics',
+          summary:
+            'Executed independent mechanical diagnostics and multi-system repairs on a 2004 BMW 325ci (E46), restoring critical safety and drivetrain systems.',
+          highlights: [
+            'Diagnosed and resolved engine oil leaks along with fuel line and nickel-copper brake line fabrication/replacement.',
+            'Repaired and adjusted the parking/handbrake assembly and replaced faulty wheel speed sensors.',
+            'Applied systematic fault isolation, torque specifications, and service manual schematics throughout the build.',
+          ],
+          tags: ['Automotive Diagnostics', 'Brake & Fuel Lines', 'Sensors', 'Mechanical Repair'],
+        },
+        gokart: {
+          title: 'Scrap-Built Go-Kart',
+          year: '2026',
+          category: 'Mechanical Fabrication · Independent Build',
+          summary:
+            'Independently engineered, fabricated, and welded a working go-kart from reclaimed scrap steel and a salvaged utility engine.',
+          highlights: [
+            'Designed frame geometry, steering linkage, and drivetrain alignment around available scrap components.',
+            'Welded the chassis and mounted a used utility engine with throttle, braking, and chain drive setup.',
+            'Iterated through structural reinforcement and mechanical tuning during live test runs.',
+          ],
+          tags: ['Welding', 'Mechanical Design', 'Drivetrain', 'Fabrication'],
+        },
+        vex: {
+          title: 'UHS VEX Robotics',
+          year: '2022–2026',
+          category: 'Mechanical Engineer & Team Lead · Markham, ON',
+          summary:
+            'Led mechanical design and hardware-software integration for Unionville High School’s competitive VEX Robotics Skills Challenge team.',
+          highlights: [
+            'Modeled and analyzed robotic mechanisms in CAD prior to fabrication via 3D printing and CNC machining.',
+            'Integrated actuators, sensors, and control boards while establishing weekly hardware-software integration freezes.',
+            'Ran joint debugging sessions between mechanical builders and programmers to stabilize autonomous routines.',
+          ],
+          tags: ['CAD', '3D Printing', 'CNC Fabrication', 'VEX Robotics', 'Sensor Integration'],
+        },
+        lora: {
+          title: 'Meshtastic LoRa Node',
+          year: '2026',
+          category: 'RF & Embedded Systems',
+          summary:
+            'Configured and deployed an off-grid long-range mesh communication node using a Heltec WiFi LoRa 32 V3 built on the ESP32-S3 platform.',
+          highlights: [
+            'Flashed and configured Meshtastic firmware, regional frequency slots, and encrypted mesh channel parameters.',
+            'Tested point-to-point and multi-hop off-grid packet telemetry with low-power sleep profiles.',
+          ],
+          tags: ['ESP32-S3', 'LoRa', 'Meshtastic', 'Heltec V3', 'RF / Off-Grid Comms'],
+        },
+        robocup: {
+          title: 'RoboCup Canadian Open',
+          year: '2022',
+          category: 'National Competition · 2nd Place',
+          summary:
+            'Served as lead programmer for an autonomous competition robot, earning 2nd place nationally at the RoboCup Canadian Open.',
+          highlights: [
+            'Developed autonomous navigation and sensor-driven decision logic for real-time competition rounds.',
+            'Tuned reliability and recovery behaviors under competition lighting and arena constraints.',
+          ],
+          tags: ['Autonomous Robotics', 'Embedded Programming', 'Sensors', 'Competition'],
+        },
+        fusion: {
+          title: 'Fusion Jeunesse',
+          year: '2022',
+          category: 'National Award · Best Video Game in Canada',
+          summary:
+            'Led programming and visual art direction for a student-built video game, winning Best Video Game across Canada.',
+          highlights: [
+            'Engineered core gameplay mechanics, state management, and interactive level logic.',
+            'Created cohesive original visual assets and UI polish to elevate player experience.',
+          ],
+          tags: ['Game Programming', 'Art Direction', 'UI/UX', 'Team Project'],
+        },
+        yres: {
+          title: 'YRES STEAM Instructor',
+          year: '2024',
+          category: 'Teaching & Mentorship · Markham, ON',
+          summary:
+            'Instructed youth campers in hands-on STEAM builds and led daily team sports sessions at York Region Educational Services.',
+          highlights: [
+            'Guided students through practical engineering and science activities with 1-on-1 troubleshooting.',
+            'Organized daily group sports and collaborative challenges to keep cohorts engaged.',
+          ],
+          tags: ['STEAM Education', 'Mentorship', 'Leadership', 'Communication'],
+        },
+        tutor: {
+          title: 'UHS Math Peer Tutor',
+          year: '2022–2026',
+          category: 'Academic Mentorship · Unionville High School',
+          summary:
+            'Mentored Grade 9 and 10 students in foundational and intermediate mathematics across four school years.',
+          highlights: [
+            'Created customized review sheets and practice exams tailored to each student’s weak areas.',
+            'Broke down algebraic and geometric problem-solving strategies into clear, repeatable steps.',
+          ],
+          tags: ['Mathematics', 'Tutoring', 'Curriculum Prep', 'Communication'],
+        },
+      };
 
-      // 3. Interactive Project Filter Tabs
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const projectCards = document.querySelectorAll('.project-card');
+      // -----------------------------------------------------------------------
+      // 3. Modal Controllers (Project Detail & Resume PDF)
+      // -----------------------------------------------------------------------
+      const detailModal = document.getElementById('detail-modal');
+      const closeDetailBtn = document.getElementById('close-detail-modal');
+      const modalCategory = document.getElementById('modal-category');
+      const modalYear = document.getElementById('modal-year');
+      const modalTitle = document.getElementById('modal-title');
+      const modalSummary = document.getElementById('modal-summary');
+      const modalHighlights = document.getElementById('modal-highlights');
+      const modalTags = document.getElementById('modal-tags');
 
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
+      const resumeModal = document.getElementById('resume-modal');
+      const openResumeBtn = document.getElementById('open-resume-btn');
+      const closeResumeBtn = document.getElementById('close-resume-modal');
+      const printResumeBtn = document.getElementById('print-resume-btn');
 
-          // Update active button styling
-          filterBtns.forEach((b) => {
-            b.classList.remove('bg-white', 'dark:bg-sky-500', 'text-slate-900', 'dark:text-white', 'shadow-sm');
-            b.classList.add('text-slate-600', 'dark:text-slate-400');
-          });
-          btn.classList.add('bg-white', 'dark:bg-sky-500', 'text-slate-900', 'dark:text-white', 'shadow-sm');
-          btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+      function openDetailModal(key) {
+        const item = ITEMS[key];
+        if (!item) return;
 
-          // Show / hide matching project cards
-          projectCards.forEach((card) => {
-            const category = card.getAttribute('data-category');
-            if (filter === 'all' || category === filter) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
-            }
-          });
+        modalCategory.textContent = item.category;
+        modalYear.textContent = item.year;
+        modalTitle.textContent = item.title;
+        modalSummary.textContent = item.summary;
+
+        modalHighlights.innerHTML = '';
+        item.highlights.forEach((point) => {
+          const li = document.createElement('li');
+          li.textContent = point;
+          modalHighlights.appendChild(li);
+        });
+
+        modalTags.innerHTML = '';
+        item.tags.forEach((tag) => {
+          const span = document.createElement('span');
+          span.className = 'font-mono text-[11px] px-2.5 py-1 rounded-md bg-paper border border-hairline text-secondary';
+          span.textContent = tag;
+          modalTags.appendChild(span);
+        });
+
+        detailModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeAllModals() {
+        detailModal.classList.remove('open');
+        resumeModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      // Bind clicks and keyboard Enter/Space on all showcase cards & archive rows
+      document.querySelectorAll('[data-item]').forEach((el) => {
+        const key = el.getAttribute('data-item');
+        el.addEventListener('click', () => openDetailModal(key));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDetailModal(key);
+          }
         });
       });
 
-      // 4. One-Click Copy Email with Toast Notification
-      const copyEmailBtn = document.getElementById('copy-email-btn');
-      const toast = document.getElementById('toast');
-      let toastTimeout;
-
-      function showToast() {
-        clearTimeout(toastTimeout);
-        toast.classList.remove('opacity-0', 'translate-y-3');
-        toast.classList.add('opacity-100', 'translate-y-0');
-        toastTimeout = setTimeout(() => {
-          toast.classList.add('opacity-0', 'translate-y-3');
-          toast.classList.remove('opacity-100', 'translate-y-0');
-        }, 2200);
-      }
-
-      copyEmailBtn.addEventListener('click', () => {
-        const email = 'keshav.jayadevan1@gmail.com';
-        // Use execCommand('copy') for broad iframe and browser compatibility
-        const tempInput = document.createElement('textarea');
-        tempInput.value = email;
-        tempInput.setAttribute('readonly', '');
-        tempInput.style.position = 'absolute';
-        tempInput.style.left = '-9999px';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand('copy');
-          showToast();
-        } catch (err) {
-          console.error('Copy failed', err);
-        }
-        document.body.removeChild(tempInput);
+      closeDetailBtn.addEventListener('click', closeAllModals);
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) closeAllModals();
       });
 
-      // 5. Subtle Scroll Reveal Animations
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1 }
-        );
-        revealEls.forEach((el) => observer.observe(el));
-      } else {
-        revealEls.forEach((el) => el.classList.add('visible'));
-      }
+      // Resume modal bindings
+      openResumeBtn.addEventListener('click', () => {
+        resumeModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+      closeResumeBtn.addEventListener('click', closeAllModals);
+      resumeModal.addEventListener('click', (e) => {
+        if (e.target === resumeModal) closeAllModals();
+      });
+      printResumeBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      // Escape key closes any open modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      // -----------------------------------------------------------------------
+      // 4. Click-to-Copy Email with Inline "copied" Indicator
+      // -----------------------------------------------------------------------
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copiedBadge = document.getElementById('copied-badge');
+      let copyTimer;
+
+      copyBtn.addEventListener('click', () => {
+        const email = 'keshav.jayadevan1@gmail.com';
+        const textarea = document.createElement('textarea');
+        textarea.value = email;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'absolute';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          clearTimeout(copyTimer);
+          copiedBadge.classList.remove('opacity-0', '-translate-x-1');
+          copiedBadge.classList.add('opacity-100', 'translate-x-0');
+          copyTimer = setTimeout(() => {
+            copiedBadge.classList.add('opacity-0', '-translate-x-1');
+            copiedBadge.classList.remove('opacity-100', 'translate-x-0');
+          }, 2000);
+        } catch (err) {
+          // Silently handle clipboard restriction
+        }
+        document.body.removeChild(textarea);
+      });
     })();
   </script>
 </body>
