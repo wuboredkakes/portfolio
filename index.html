@@ -95,6 +95,26 @@
       transform: translateY(0) scale(1);
     }
 
+    @keyframes sensor-scan {
+      0% { transform: translateY(-12px); opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { transform: translateY(12px); opacity: 0.2; }
+    }
+    @keyframes chute-redirect {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+    .demo-sorting .demo-sensor-beam {
+      opacity: 1;
+      animation: sensor-scan 0.7s ease-in-out infinite;
+    }
+    .demo-sorting [data-sensor-dot] {
+      animation: pulse 0.45s ease-in-out infinite alternate;
+    }
+    .demo-sorting [data-chute].demo-chute-moving {
+      animation: chute-redirect 0.7s ease-in-out;
+    }
+
     /* Clean print styling for the Resume PDF modal */
     @media print {
       body * {
@@ -180,7 +200,7 @@
           data-item="trading"
           tabindex="0"
           role="button"
-          aria-label="Open details for Algorithmic Trading System"
+          aria-label="Open interactive demo for Algorithmic Trading System"
           class="showcase-card group cursor-pointer focus:outline-none"
         >
           <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-hairline bg-gradient-to-br from-[#E4ECF5] via-[#DCE6F2] to-[#CFDCEB] p-5 sm:p-7 flex items-center justify-center">
@@ -245,7 +265,7 @@
             </div>
           </div>
           <div class="mt-3 px-0.5 flex items-baseline justify-between">
-            <h2 class="text-[15px] font-medium text-ink tracking-[-0.015em] group-hover:opacity-70 transition-opacity">Algorithmic Trading System</h2>
+            <div class="flex items-baseline gap-2"><h2 class="text-[15px] font-medium text-ink tracking-[-0.015em] group-hover:opacity-70 transition-opacity">Algorithmic Trading System</h2><span class="font-mono text-[9px] uppercase tracking-wide text-muted">Try demo</span></div>
             <span class="font-mono text-[12px] text-muted">2026</span>
           </div>
         </article>
@@ -255,7 +275,7 @@
           data-item="skittle"
           tabindex="0"
           role="button"
-          aria-label="Open details for Skittle Color Sorter"
+          aria-label="Open interactive demo for Skittle Color Sorter"
           class="showcase-card group cursor-pointer focus:outline-none"
         >
           <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-hairline bg-gradient-to-br from-[#F3ECE4] via-[#ECE2D6] to-[#E3D6C7] p-5 sm:p-7 flex items-center justify-center">
@@ -344,7 +364,7 @@
             </div>
           </div>
           <div class="mt-3 px-0.5 flex items-baseline justify-between">
-            <h2 class="text-[15px] font-medium text-ink tracking-[-0.015em] group-hover:opacity-70 transition-opacity">Skittle Color Sorter</h2>
+            <div class="flex items-baseline gap-2"><h2 class="text-[15px] font-medium text-ink tracking-[-0.015em] group-hover:opacity-70 transition-opacity">Skittle Color Sorter</h2><span class="font-mono text-[9px] uppercase tracking-wide text-muted">Try demo</span></div>
             <span class="font-mono text-[12px] text-muted">2026</span>
           </div>
         </article>
@@ -354,7 +374,7 @@
           data-item="scam"
           tabindex="0"
           role="button"
-          aria-label="Open details for Senior Scam-Prevention App"
+          aria-label="Open interactive demo for Senior Scam-Prevention App"
           class="showcase-card group cursor-pointer focus:outline-none"
         >
           <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-hairline bg-gradient-to-br from-[#E6EFE9] via-[#DCE8E0] to-[#CFDCD3] p-5 sm:p-6 flex items-center justify-center">
@@ -403,7 +423,7 @@
             </div>
           </div>
           <div class="mt-3 px-0.5 flex items-baseline justify-between">
-            <h2 class="text-[15px] font-medium text-ink tracking-[-0.015em] group-hover:opacity-70 transition-opacity">Senior Scam-Prevention App</h2>
+            <div class="flex items-baseline gap-2"><h2 class="text-[15px] font-medium text-ink tracking-[-0.015em] group-hover:opacity-70 transition-opacity">Senior Scam-Prevention App</h2><span class="font-mono text-[9px] uppercase tracking-wide text-muted">Try demo</span></div>
             <span class="font-mono text-[12px] text-muted">2025</span>
           </div>
         </article>
@@ -413,7 +433,7 @@
           data-item="vigilante"
           tabindex="0"
           role="button"
-          aria-label="Open details for Vigilante Type Initiative"
+          aria-label="Open interactive demo for Vigilante Type Initiative"
           class="showcase-card group cursor-pointer focus:outline-none"
         >
           <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-hairline bg-gradient-to-br from-[#F0ECE4] via-[#E8E2D7] to-[#DFD8CA] p-5 sm:p-7 flex items-center justify-center">
@@ -470,7 +490,7 @@
             </div>
           </div>
           <div class="mt-3 px-0.5 flex items-baseline justify-between">
-            <h2 class="text-[15px] font-medium text-ink tracking-[-0.015em] group-hover:opacity-70 transition-opacity">Vigilante Type Initiative</h2>
+            <div class="flex items-baseline gap-2"><h2 class="text-[15px] font-medium text-ink tracking-[-0.015em] group-hover:opacity-70 transition-opacity">Vigilante Type Initiative</h2><span class="font-mono text-[9px] uppercase tracking-wide text-muted">Try demo</span></div>
             <span class="font-mono text-[12px] text-muted">2025</span>
           </div>
         </article>
@@ -654,7 +674,7 @@
     aria-modal="true"
     aria-labelledby="modal-title"
   >
-    <div class="modal-panel w-full max-w-[560px] max-h-[88vh] overflow-y-auto rounded-2xl bg-surface border border-hairline shadow-[0_24px_60px_-15px_rgba(0,0,0,0.2)] p-6 sm:p-8">
+    <div class="modal-panel w-full max-w-[680px] max-h-[88vh] overflow-y-auto rounded-2xl bg-surface border border-hairline shadow-[0_24px_60px_-15px_rgba(0,0,0,0.2)] p-6 sm:p-8">
       <div class="flex items-start justify-between gap-4">
         <div>
           <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
@@ -679,6 +699,14 @@
       </div>
 
       <p id="modal-summary" class="mt-4 text-[14.5px] leading-[1.68] text-secondary"></p>
+
+      <section id="modal-demo-section" class="hidden mt-6 pt-5 border-t border-hairline" aria-label="Interactive project demo">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">Try the demo</div>
+          <span class="font-mono text-[9px] uppercase tracking-wide text-muted border border-hairline rounded-full px-2 py-1">Offline simulation</span>
+        </div>
+        <div id="modal-demo" class="rounded-xl border border-hairline bg-paper p-4 sm:p-5"></div>
+      </section>
 
       <div class="mt-6 pt-5 border-t border-hairline">
         <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted mb-3">Engineering Highlights</div>
@@ -801,7 +829,9 @@
   </div>
 
   <!-- Application Script -->
-  <script>
+  <script type="module">
+    import { mountProjectDemo } from './demos/index.js';
+
     (function () {
       // -----------------------------------------------------------------------
       // 1. Live Local Clock for London, ON (America/Toronto timezone, 12-hour)
@@ -829,6 +859,7 @@
       // -----------------------------------------------------------------------
       const ITEMS = {
         trading: {
+          demo: 'trading',
           title: 'Algorithmic Trading System',
           year: '2026',
           category: 'Software · Quantitative Finance',
@@ -842,6 +873,7 @@
           tags: ['Python', 'Alpaca API', 'Smart Money Concepts', 'Quantitative Finance', 'REST / WebSockets'],
         },
         skittle: {
+          demo: 'skittle',
           title: 'Skittle Color Sorter',
           year: '2026',
           category: 'Hardware & Embedded Software',
@@ -855,6 +887,7 @@
           tags: ['Raspberry Pi', 'Python', 'Tkinter', 'TCS3200 RGB Sensor', 'PWM Servos', 'GPIO'],
         },
         scam: {
+          demo: 'scam',
           title: 'Senior Scam-Prevention App',
           year: '2025',
           category: 'Software · Accessibility & Outreach',
@@ -868,6 +901,7 @@
           tags: ['Software Development', 'Voice UI', 'Accessibility', 'User Testing', 'Community Outreach'],
         },
         vigilante: {
+          demo: 'vigilante',
           title: 'Vigilante Type Initiative',
           year: '2025',
           category: 'Co-Founder · Psychometrics & Product',
@@ -894,6 +928,7 @@
           tags: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap 5', 'Chrome DevTools', 'Mailchimp'],
         },
         rover: {
+          demo: 'rover',
           title: 'UofT SEEK Jr. Lunar Rover',
           year: '2026',
           category: 'Robotics Hackathon · University of Toronto',
@@ -907,6 +942,7 @@
           tags: ['Robotics', 'Rapid Prototyping', 'Wiring & Controls', 'Mechanical Assembly'],
         },
         bmw: {
+          demo: 'bmw',
           title: '2004 BMW 325ci Restoration',
           year: '2026',
           category: 'Automotive Engineering · Hands-On Diagnostics',
@@ -920,6 +956,7 @@
           tags: ['Automotive Diagnostics', 'Brake & Fuel Lines', 'Sensors', 'Mechanical Repair'],
         },
         gokart: {
+          demo: 'gokart',
           title: 'Scrap-Built Go-Kart',
           year: '2026',
           category: 'Mechanical Fabrication · Independent Build',
@@ -933,6 +970,7 @@
           tags: ['Welding', 'Mechanical Design', 'Drivetrain', 'Fabrication'],
         },
         vex: {
+          demo: 'vex',
           title: 'UHS VEX Robotics',
           year: '2022–2026',
           category: 'Mechanical Engineer & Team Lead · Markham, ON',
@@ -946,6 +984,7 @@
           tags: ['CAD', '3D Printing', 'CNC Fabrication', 'VEX Robotics', 'Sensor Integration'],
         },
         lora: {
+          demo: 'lora',
           title: 'Meshtastic LoRa Node',
           year: '2026',
           category: 'RF & Embedded Systems',
@@ -958,6 +997,7 @@
           tags: ['ESP32-S3', 'LoRa', 'Meshtastic', 'Heltec V3', 'RF / Off-Grid Comms'],
         },
         robocup: {
+          demo: 'robocup',
           title: 'RoboCup Canadian Open',
           year: '2022',
           category: 'National Competition · 2nd Place',
@@ -970,6 +1010,7 @@
           tags: ['Autonomous Robotics', 'Embedded Programming', 'Sensors', 'Competition'],
         },
         fusion: {
+          demo: 'fusion',
           title: 'Fusion Jeunesse',
           year: '2022',
           category: 'National Award · Best Video Game in Canada',
@@ -1007,6 +1048,23 @@
         },
       };
 
+      const demoContainer = document.getElementById('modal-demo');
+      const demoSection = document.getElementById('modal-demo-section');
+      let disposeDemo = null;
+
+      function openProjectDemo(item) {
+        if (disposeDemo) {
+          disposeDemo();
+          disposeDemo = null;
+        }
+        demoSection.classList.toggle('hidden', !item.demo);
+        if (item.demo) {
+          disposeDemo = mountProjectDemo(demoContainer, item.demo);
+        } else {
+          demoContainer.replaceChildren();
+        }
+      }
+
       // -----------------------------------------------------------------------
       // 3. Modal Controllers (Project Detail & Resume PDF)
       // -----------------------------------------------------------------------
@@ -1028,6 +1086,7 @@
         const item = ITEMS[key];
         if (!item) return;
 
+        openProjectDemo(item);
         modalCategory.textContent = item.category;
         modalYear.textContent = item.year;
         modalTitle.textContent = item.title;
@@ -1055,12 +1114,26 @@
       function closeAllModals() {
         detailModal.classList.remove('open');
         resumeModal.classList.remove('open');
+        if (disposeDemo) {
+          disposeDemo();
+          disposeDemo = null;
+        }
+        demoSection.classList.add('hidden');
         document.body.style.overflow = '';
       }
 
       // Bind clicks and keyboard Enter/Space on all showcase cards & archive rows
       document.querySelectorAll('[data-item]').forEach((el) => {
         const key = el.getAttribute('data-item');
+        if (ITEMS[key]?.demo) {
+          el.setAttribute('aria-label', `Open interactive demo for ${ITEMS[key].title}`);
+          if (el.classList.contains('archive-row')) {
+            el.classList.replace('md:grid-cols-[235px_96px_1fr_20px]', 'md:grid-cols-[235px_96px_1fr_auto]');
+            const indicator = el.lastElementChild;
+            indicator.className = 'text-right text-muted group-hover:text-ink transition-colors font-mono text-[9px] uppercase tracking-wide';
+            indicator.textContent = 'Try demo ↗';
+          }
+        }
         el.addEventListener('click', () => openDetailModal(key));
         el.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
